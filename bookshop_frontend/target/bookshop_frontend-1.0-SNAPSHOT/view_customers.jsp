@@ -3,7 +3,6 @@
 <html>
 <head>
     <title>View Customers | Bookshop</title>
-
     <style>
         table { border-collapse: collapse; width: 90%; margin: 20px 0;}
         th, td {border: 1px solid #ccc; padding: 10px;}
@@ -12,9 +11,10 @@
         .action-btn {margin: 0 4px; padding: 4px 10px; border-radius: 3px; border: none; cursor: pointer;}
         .edit-btn {background: #4caf50; color: #fff;}
         .delete-btn {background: #f44336; color: #fff;}
+        .history-btn {background: #2196F3; color: #fff;}
         .search-box {margin-top: 20px;}
         .modal { display: none; position: fixed; top: 0; left:0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.2); justify-content: center; align-items: center;}
-        .modal-content { background: #fff; padding: 24px; border-radius: 6px; min-width: 300px;}
+        .modal-content { background: #fff; padding: 24px; border-radius: 6px; min-width: 400px; max-width: 90vw; max-height: 80vh; overflow-y: auto;}
         .modal-header {font-weight: bold; margin-bottom: 10px;}
         .close-btn {float: right; cursor: pointer; font-weight: bold;}
     </style>
@@ -33,6 +33,7 @@
                             <td>
                                 <button class="action-btn edit-btn" onclick="showEditModal(${c.id}, '${encodeURIComponent(c.name)}', '${encodeURIComponent(c.email)}', '${encodeURIComponent(c.contact)}')">Edit</button>
                                 <button class="action-btn delete-btn" onclick="deleteCustomer(${c.id})">Delete</button>
+                                <button class="action-btn history-btn" onclick="viewOrderHistory(${c.id}, '${encodeURIComponent(c.name)}')">View Order History</button>
                             </td>
                         </tr>`
                     ).join('');
@@ -88,6 +89,44 @@
             let s = document.getElementById("search").value;
             loadCustomers(s);
         }
+        // Order history popup
+        function viewOrderHistory(customerId, customerName) {
+            document.getElementById("orderHistoryModal").style.display = "flex";
+            document.getElementById("orderHistoryTitle").innerText = "Order History for " + decodeURIComponent(customerName);
+            let contentDiv = document.getElementById("orderHistoryContent");
+            contentDiv.innerHTML = "Loading...";
+            fetch(`http://localhost:8080/bookshop_backend/api/orders/history/${customerId}`)
+                .then(res => res.json())
+                .then(orders => {
+                    if (!orders.length) {
+                        contentDiv.innerHTML = "<i>No order history found for this customer.</i>";
+                        return;
+                    }
+                    let html = `<table style="width:100%">
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Date/Time</th>
+                            <th>Items</th>
+                            <th>Total</th>
+                        </tr>`;
+                    for (let o of orders) {
+                        html += `<tr>
+                            <td>${o.id}</td>
+                            <td>${o.orderTime}</td>
+                            <td>${o.items.replaceAll('; ','<br>')}</td>
+                            <td>${o.total}</td>
+                        </tr>`;
+                    }
+                    html += "</table>";
+                    contentDiv.innerHTML = html;
+                })
+                .catch(() => {
+                    contentDiv.innerHTML = "<i>Error loading order history.</i>";
+                });
+        }
+        function closeOrderHistoryModal() {
+            document.getElementById("orderHistoryModal").style.display = "none";
+        }
         window.onload = () => loadCustomers();
     </script>
 </head>
@@ -120,6 +159,14 @@
                 <button type="submit">Update</button>
                 <button type="button" onclick="closeEditModal()">Cancel</button>
             </form>
+        </div>
+    </div>
+    <!-- Order History Modal -->
+    <div class="modal" id="orderHistoryModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeOrderHistoryModal()">&times;</span>
+            <div class="modal-header" id="orderHistoryTitle"></div>
+            <div id="orderHistoryContent"></div>
         </div>
     </div>
 </body>

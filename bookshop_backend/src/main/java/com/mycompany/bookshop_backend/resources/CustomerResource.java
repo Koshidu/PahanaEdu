@@ -97,6 +97,8 @@ public class CustomerResource {
         }
     }
 
+   
+
     // DTO class
     public static class Customer {
         private int id;

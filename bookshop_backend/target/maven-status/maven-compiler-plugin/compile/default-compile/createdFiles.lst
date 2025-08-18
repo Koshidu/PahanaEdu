@@ -1,10 +1,13 @@
 com\mycompany\bookshop_backend\resources\AuthResource.class
-com\mycompany\bookshop_backend\resources\CustomerResource.class
 com\mycompany\bookshop_backend\resources\ItemResource$Item.class
-com\mycompany\bookshop_backend\resources\AuthResource$LoginRequest.class
+com\mycompany\bookshop_backend\resources\OrderResource$OrderRequest$OrderItem.class
 com\mycompany\bookshop_backend\resources\JakartaEE10Resource.class
+com\mycompany\bookshop_backend\JakartaRestConfiguration.class
+com\mycompany\bookshop_backend\resources\CustomerResource.class
+com\mycompany\bookshop_backend\resources\AuthResource$LoginRequest.class
 com\mycompany\bookshop_backend\resources\CORSFilter.class
+com\mycompany\bookshop_backend\resources\OrderResource.class
+com\mycompany\bookshop_backend\resources\OrderResource$OrderRequest.class
 com\mycompany\bookshop_backend\resources\CustomerResource$Customer.class
 com\mycompany\bookshop_backend\resources\DBUtil.class
-com\mycompany\bookshop_backend\JakartaRestConfiguration.class
 com\mycompany\bookshop_backend\resources\ItemResource.class
