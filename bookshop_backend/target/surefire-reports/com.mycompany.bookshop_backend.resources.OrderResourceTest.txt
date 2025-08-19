@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: com.mycompany.bookshop_backend.resources.OrderResourceTest
+-------------------------------------------------------------------------------
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.490 s -- in com.mycompany.bookshop_backend.resources.OrderResourceTest

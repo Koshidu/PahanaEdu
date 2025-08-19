@@ -1,0 +1,4 @@
+com\mycompany\bookshop_backend\resources\ItemResourceTest.class
+com\mycompany\bookshop_backend\resources\AuthResourceTest.class
+com\mycompany\bookshop_backend\resources\OrderResourceTest.class
+com\mycompany\bookshop_backend\resources\CustomerResourceTest.class
